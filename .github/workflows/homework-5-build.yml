@@ -1,0 +1,24 @@
+name: Homework 5 build
+on:
+  push:
+    branches:
+      - homework-5-submission
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: homework-5/package-lock.json
+      - name: Install dependencies
+        working-directory: homework-5
+        run: npm ci
+      - name: Build
+        working-directory: homework-5
+        run: npm run build
