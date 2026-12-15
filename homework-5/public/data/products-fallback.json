@@ -1,0 +1,184 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Учебный блокнот 1",
+      "category": "stationery",
+      "price": 120
+    },
+    {
+      "id": 2,
+      "title": "Ручка гелевая 2",
+      "category": "electronics",
+      "price": 157
+    },
+    {
+      "id": 3,
+      "title": "Папка для документов 3",
+      "category": "office",
+      "price": 194
+    },
+    {
+      "id": 4,
+      "title": "Клавиатура 4",
+      "category": "stationery",
+      "price": 231
+    },
+    {
+      "id": 5,
+      "title": "Мышь компьютерная 5",
+      "category": "electronics",
+      "price": 268
+    },
+    {
+      "id": 6,
+      "title": "Учебный блокнот 6",
+      "category": "office",
+      "price": 305
+    },
+    {
+      "id": 7,
+      "title": "Ручка гелевая 7",
+      "category": "stationery",
+      "price": 342
+    },
+    {
+      "id": 8,
+      "title": "Папка для документов 8",
+      "category": "electronics",
+      "price": 379
+    },
+    {
+      "id": 9,
+      "title": "Клавиатура 9",
+      "category": "office",
+      "price": 416
+    },
+    {
+      "id": 10,
+      "title": "Мышь компьютерная 10",
+      "category": "stationery",
+      "price": 453
+    },
+    {
+      "id": 11,
+      "title": "Учебный блокнот 11",
+      "category": "electronics",
+      "price": 490
+    },
+    {
+      "id": 12,
+      "title": "Ручка гелевая 12",
+      "category": "office",
+      "price": 527
+    },
+    {
+      "id": 13,
+      "title": "Папка для документов 13",
+      "category": "stationery",
+      "price": 564
+    },
+    {
+      "id": 14,
+      "title": "Клавиатура 14",
+      "category": "electronics",
+      "price": 601
+    },
+    {
+      "id": 15,
+      "title": "Мышь компьютерная 15",
+      "category": "office",
+      "price": 638
+    },
+    {
+      "id": 16,
+      "title": "Учебный блокнот 16",
+      "category": "stationery",
+      "price": 675
+    },
+    {
+      "id": 17,
+      "title": "Ручка гелевая 17",
+      "category": "electronics",
+      "price": 712
+    },
+    {
+      "id": 18,
+      "title": "Папка для документов 18",
+      "category": "office",
+      "price": 749
+    },
+    {
+      "id": 19,
+      "title": "Клавиатура 19",
+      "category": "stationery",
+      "price": 786
+    },
+    {
+      "id": 20,
+      "title": "Мышь компьютерная 20",
+      "category": "electronics",
+      "price": 823
+    },
+    {
+      "id": 21,
+      "title": "Учебный блокнот 21",
+      "category": "office",
+      "price": 860
+    },
+    {
+      "id": 22,
+      "title": "Ручка гелевая 22",
+      "category": "stationery",
+      "price": 897
+    },
+    {
+      "id": 23,
+      "title": "Папка для документов 23",
+      "category": "electronics",
+      "price": 934
+    },
+    {
+      "id": 24,
+      "title": "Клавиатура 24",
+      "category": "office",
+      "price": 971
+    },
+    {
+      "id": 25,
+      "title": "Мышь компьютерная 25",
+      "category": "stationery",
+      "price": 1008
+    },
+    {
+      "id": 26,
+      "title": "Учебный блокнот 26",
+      "category": "electronics",
+      "price": 1045
+    },
+    {
+      "id": 27,
+      "title": "Ручка гелевая 27",
+      "category": "office",
+      "price": 132
+    },
+    {
+      "id": 28,
+      "title": "Папка для документов 28",
+      "category": "stationery",
+      "price": 169
+    },
+    {
+      "id": 29,
+      "title": "Клавиатура 29",
+      "category": "electronics",
+      "price": 206
+    },
+    {
+      "id": 30,
+      "title": "Мышь компьютерная 30",
+      "category": "office",
+      "price": 243
+    }
+  ]
+}
