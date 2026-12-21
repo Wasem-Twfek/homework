@@ -11,23 +11,18 @@ on:
       - ".github/workflows/homework-6.yml"
 
 jobs:
-  build:
+  build-and-smoke-test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: homework-6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: |
-            homework-6/package.json
-            homework-6/server/package.json
       - name: Install client dependencies
+        working-directory: homework-6
         run: npm install
       - name: Build React client
+        working-directory: homework-6
         run: npm run build
       - name: Install API dependencies
         working-directory: homework-6/server
@@ -35,3 +30,21 @@ jobs:
       - name: Build NestJS API
         working-directory: homework-6/server
         run: npm run build
+      - name: Verify GET, POST, validation and restart behavior
+        working-directory: homework-6/server
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start > /tmp/studystack-api.log 2>&1 &
+          API_PID=$!
+          trap 'kill "$API_PID" 2>/dev/null || true' EXIT
+          node scripts/smoke-test.mjs
+          kill "$API_PID"
+          wait "$API_PID" || true
+          npm run start > /tmp/studystack-api-restarted.log 2>&1 &
+          API_PID=$!
+          for attempt in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:3000/api/items >/tmp/restarted-items.json; then break; fi
+            sleep 0.5
+          done
+          node -e "const fs=require('fs'); const items=JSON.parse(fs.readFileSync('/tmp/restarted-items.json','utf8')); if(items.length!==0) process.exit(1); console.log('PASS: restarting NestJS clears the in-memory collection as documented.')"
