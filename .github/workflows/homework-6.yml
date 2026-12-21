@@ -1,0 +1,37 @@
+name: Homework 6 checks
+
+on:
+  push:
+    paths:
+      - "homework-6/**"
+      - ".github/workflows/homework-6.yml"
+  pull_request:
+    paths:
+      - "homework-6/**"
+      - ".github/workflows/homework-6.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: homework-6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            homework-6/package.json
+            homework-6/server/package.json
+      - name: Install client dependencies
+        run: npm install
+      - name: Build React client
+        run: npm run build
+      - name: Install API dependencies
+        working-directory: homework-6/server
+        run: npm install
+      - name: Build NestJS API
+        working-directory: homework-6/server
+        run: npm run build
