@@ -35,13 +35,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm run start > /tmp/studystack-api.log 2>&1 &
+          node dist/main.js > /tmp/studystack-api.log 2>&1 &
           API_PID=$!
           trap 'kill "$API_PID" 2>/dev/null || true' EXIT
           node scripts/smoke-test.mjs
           kill "$API_PID"
           wait "$API_PID" || true
-          npm run start > /tmp/studystack-api-restarted.log 2>&1 &
+          node dist/main.js > /tmp/studystack-api-restarted.log 2>&1 &
           API_PID=$!
           for attempt in {1..30}; do
             if curl --silent --fail http://127.0.0.1:3000/api/items >/tmp/restarted-items.json; then break; fi
