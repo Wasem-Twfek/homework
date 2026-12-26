@@ -36,6 +36,9 @@ export default function App() {
     }
     const created: StudyNote = await response.json()
     setNotes(current => [created, ...current])
+    // A previous GET may have failed while the server was offline.
+    // Reload its authoritative collection once a POST proves it is reachable.
+    if (error) await loadNotes()
   }
 
   const totalSubjects = useMemo(() => new Set(notes.map(note => note.subject)).size, [notes])
