@@ -68,7 +68,7 @@ homework-6/
 - **Источник каркаса:** создано с нуля с использованием React, Vite и NestJS; готовое стороннее приложение не использовалось.
 - **Прокси:** Vite передаёт путь `/api/items` без изменения, так как NestJS задаёт глобальный префикс `api`.
 
-Первоначальный фактический запрос к ChatGPT был общим для обеих частей и включал полное условие задания: «now i have homework 6 i want you to automate everything do the task and push on github on this repo». Дополнительный запрос на проверку: «i will give you the task again and make sure that everything it right». Скриншот диалога React приложен; скриншот NestJS ещё предстоит приложить.
+Первоначальный фактический запрос к ChatGPT был общим для обеих частей и включал полное условие задания: «now i have homework 6 i want you to automate everything do the task and push on github on this repo». Дополнительный запрос на проверку: «i will give you the task again and make sure that everything it right». Скриншоты фактических диалогов React и NestJS приложены.
 
 | Часть | Ассистент и фактический запрос | Изменённый файл и что принято | Результат проверки |
 |---|---|---|---|
@@ -86,14 +86,14 @@ homework-6/
 7. **Ручной вклад:** отдельное изменение, непосредственно сделанное студентом, пока не заявлено. Валидация API — вклад AI, а не ручная правка студента.
 8. **Улучшения React с AI:** адреса GET/POST сохранены; проверка структуры ответа, обработка сетевых ошибок, доступные поля и статусы, защита от повторной отправки. Проверка сборки и API после изменений: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52017122326). Повторная визуальная проверка доступности пока не подтверждена.
 
-9. **Улучшения NestJS с AI:** адреса GET/POST и хранение в памяти сохранены. `randomUUID()` генерирует идентификаторы; валидатор проверяет тип, пустоту и длину до изменения массива. Расширенный HTTP-тест: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52019159593).
+9. **Улучшения NestJS с AI:** адреса GET/POST и хранение в памяти сохранены. `randomUUID()` генерирует идентификаторы; валидатор проверяет тип, пустоту и длину до изменения массива. Расширенный HTTP-тест пройден: проверены два разных UUID, отклонение пустых, отсутствующих, неверно типизированных и слишком длинных полей, HTTP 400 и неизменность массива. [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52019159593).
 
 Автоматическая проверка сборок React и NestJS, GET, POST, обоих невалидных значений и очистки при перезапуске прошла после исправлений: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52016777747).
 
 ### Скриншоты
 
 - [React: ChatGPT, фактический запрос и фрагмент ответа](docs/screenshots/react.png).
-- NestJS: `docs/screenshots/nest.png` — ещё не приложен.
+- [NestJS: ChatGPT, фактический запрос и фрагмент ответа](docs/screenshots/nest.png).
 - [Приложение после обновления: форма, список и ответ GET в Network](docs/screenshots/app.png).
 
 > **In-memory storage warning:** Notes exist only in the NestJS process. Refreshing the browser while NestJS is running preserves them; restarting NestJS clears the collection.
