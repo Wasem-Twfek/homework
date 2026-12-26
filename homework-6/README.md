@@ -25,6 +25,15 @@ Collection: `items` (learning notes).
 - Browser `POST /api/items` is proxied to NestJS `POST /api/items`; request: `{ "title": "...", "subject": "...", "content": "..." }`; response: the created item (HTTP 201).
 - Missing, empty, whitespace-only, incorrectly typed, or overlong values return HTTP 400 and do not change the array. Validation errors identify the rejected field.
 
+Example POST request:
+```json
+{"title":"Learning React","subject":"Computer Science","content":"React uses components and state."}
+```
+Example POST response (HTTP 201; GET returns an array of these records):
+```json
+{"id":"620971c0-eb3a-41ef-9e03-6ab88e213ba2","title":"Learning React","subject":"Computer Science","content":"React uses components and state.","createdAt":"2026-12-26T21:40:00.000Z"}
+```
+
 ## Install and run
 
 Use two terminals from this directory.
@@ -42,7 +51,7 @@ API URL: `http://localhost:3000/api/items`.
 npm install
 npm run dev
 ```
-Client URL: `http://localhost:5173`.
+Client URL: `http://localhost:5173`. Vite requires port 5173 (`strictPort: true`); stop any existing process using it before starting a second instance.
 
 Build the client with `npm run build` in this directory. Build the API with `npm run build` from `server/`.
 
@@ -83,7 +92,7 @@ homework-6/
 4. **Пустые значения:** в браузере отправка заголовка `''` и `'   '` при заполненном тексте привела к «Please complete the title, subject, and note fields.» и `aria-invalid=true`; список остался пустым. Прямые POST через прокси Vite (`http://localhost:5173/api/items`) из терминала Codespaces вернули HTTP 400 для обоих вариантов, сообщение «title must be a non-empty string.» и `unchanged: true` после повторного GET. Эти запросы также подтверждены GitHub Actions; выполнены из терминала, а не Chrome Console.
 5. **Недоступность сервера и восстановление:** остановлен процесс NestJS при открытой странице. POST показал «Unable to save note (HTTP 500). Please try again.»; черновик сохранился, список остался из двух записей. После обновления GET показал «The server returned HTTP 500» и кнопку Try again. После запуска NestJS без изменений кода Try again показал загрузку и пустой список; новый POST создал «Recovered after restart», последующий GET после обновления вернул ту же запись. Ошибка и восстановление подтверждены браузерной проверкой.
 6. **Дополнительная функция с AI:** ChatGPT реализовал поиск по заголовку, предмету и содержанию, фильтр по предмету и счётчик (`src/components/NoteList.tsx`, `src/App.tsx`) в рамках исходного запроса на выполнение задания 6. В браузере поиск `nonexistent-123` показал «No matching notes», поиск `Homework` вернул созданную запись; счётчик обновился после POST.
-7. **Ручной вклад:** отдельное изменение, непосредственно сделанное студентом, пока не заявлено. Валидация API — вклад AI, а не ручная правка студента.
+7. **Ручной вклад:** студент самостоятельно внёс две строки `port: 5173` и `strictPort: true` в `vite.config.ts` после рекомендации ассистента, чтобы при занятом порте Vite не запускался на другом адресе, отличном от README. Проверка: `npm run build` успешно; при попытке второго запуска Vite вывел «Port 5173 is already in use» и завершился с кодом 1; GET через действующий прокси вернул HTTP 200. Изменение проверено и сохранено в Git (коммит `9a072c0`).
 8. **Улучшения React с AI:** адреса GET/POST сохранены; проверка структуры ответа, обработка сетевых ошибок, доступные поля и статусы, защита от повторной отправки. Проверка сборки и API после изменений: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52017122326). В браузере подтверждены видимый текст ошибки, `aria-invalid=true`, сохранение черновика при недоступности API и статус успешного сохранения. Полный аудит скринридером не выполнялся.
 
 9. **Улучшения NestJS с AI:** адреса GET/POST и хранение в памяти сохранены. `randomUUID()` генерирует идентификаторы; валидатор проверяет тип, пустоту и длину до изменения массива. Расширенный HTTP-тест пройден: проверены два разных UUID, отклонение пустых, отсутствующих, неверно типизированных и слишком длинных полей, HTTP 400 и неизменность массива. [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52019159593).
