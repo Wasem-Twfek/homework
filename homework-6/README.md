@@ -15,7 +15,7 @@ Collection: `items` (learning notes).
 
 | Field | Type | Constraints |
 |---|---|---|
-| `id` | string | Generated identifier |
+| `id` | string | Server-generated UUID v4 |
 | `title` | string | Required, trimmed, 1–100 characters |
 | `subject` | string | Required, trimmed, 1–80 characters |
 | `content` | string | Required, trimmed, 1–2000 characters |
@@ -23,7 +23,7 @@ Collection: `items` (learning notes).
 
 - Browser `GET /api/items` is proxied to NestJS `GET /api/items`; response: `Item[]`, initially `[]`.
 - Browser `POST /api/items` is proxied to NestJS `POST /api/items`; request: `{ "title": "...", "subject": "...", "content": "..." }`; response: the created item (HTTP 201).
-- Missing, empty, whitespace-only, or overlong values return HTTP 400 and do not change the array.
+- Missing, empty, whitespace-only, incorrectly typed, or overlong values return HTTP 400 and do not change the array. Validation errors identify the rejected field.
 
 ## Install and run
 
@@ -73,7 +73,7 @@ homework-6/
 | Часть | Ассистент и фактический запрос | Изменённый файл и что принято | Результат проверки |
 |---|---|---|---|
 | React | ChatGPT — «Review and improve the React components of my StudyStack application. Improve accessibility and error handling while preserving GET and POST functionality.» | `src/App.tsx`, `src/components/NoteForm.tsx`, `src/components/NoteList.tsx`, `src/styles.css` — проверка ответа API, понятные сетевые ошибки, фокус на невалидном поле, сохранение черновика, защита от повторной отправки, озвучивание статусов и количества найденных заметок, видимый фокус клавиатуры. | Проверка 8; базовые сценарии 1–3, 5, 6 |
-| NestJS | ChatGPT — тот же запрос, раздел задания NestJS. | `server/src/items/*`, `server/src/app.module.ts`, `server/src/main.ts` — модуль, контроллер, сервис и валидация. | Проверки 1–4 |
+| NestJS | ChatGPT — «Review and improve the NestJS backend of my StudyStack application. Improve record validation and unique ID generation while preserving the in-memory collection and GET/POST endpoints.» | `server/src/items/items.service.ts`, `server/scripts/smoke-test.mjs` — валидация объекта и каждого поля до сохранения, информативный HTTP 400, UUID v4, тесты некорректных запросов и уникальности идентификаторов. | Проверка 9; базовые сценарии 1–4 |
 
 ### Проверки приложения
 
@@ -85,6 +85,8 @@ homework-6/
 6. **Дополнительная функция с AI:** ChatGPT реализовал поиск по заголовку, предмету и содержанию, фильтр по предмету и счётчик (`src/components/NoteList.tsx`, `src/App.tsx`). Функции были частью общего запроса на выполнение задания 6. В браузере проверены совпадающий и отсутствующий результаты поиска.
 7. **Ручной вклад:** отдельное изменение, непосредственно сделанное студентом, пока не заявлено. Валидация API — вклад AI, а не ручная правка студента.
 8. **Улучшения React с AI:** адреса GET/POST сохранены; проверка структуры ответа, обработка сетевых ошибок, доступные поля и статусы, защита от повторной отправки. Проверка сборки и API после изменений: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52017122326). Повторная визуальная проверка доступности пока не подтверждена.
+
+9. **Улучшения NestJS с AI:** адреса GET/POST и хранение в памяти сохранены. `randomUUID()` генерирует идентификаторы; валидатор проверяет тип, пустоту и длину до изменения массива. Расширенный HTTP-тест: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52019159593).
 
 Автоматическая проверка сборок React и NestJS, GET, POST, обоих невалидных значений и очистки при перезапуске прошла после исправлений: [GitHub Actions](https://github.com/Wasem-Twfek/homework/actions/runs/52016777747).
 
