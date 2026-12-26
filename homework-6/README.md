@@ -68,7 +68,7 @@ homework-6/
 - **Источник каркаса:** создано с нуля с использованием React, Vite и NestJS; готовое стороннее приложение не использовалось.
 - **Прокси:** Vite передаёт путь `/api/items` без изменения, так как NestJS задаёт глобальный префикс `api`.
 
-Первоначальный фактический запрос к ChatGPT был общим для обеих частей и включал полное условие задания: «now i have homework 6 i want you to automate everything do the task and push on github on this repo». Дополнительный запрос на проверку: «i will give you the task again and make sure that everything it right». Отдельные скриншоты диалогов React и NestJS ещё предстоит приложить.
+Первоначальный фактический запрос к ChatGPT был общим для обеих частей и включал полное условие задания: «now i have homework 6 i want you to automate everything do the task and push on github on this repo». Дополнительный запрос на проверку: «i will give you the task again and make sure that everything it right». Скриншот диалога React приложен; скриншот NestJS ещё предстоит приложить.
 
 | Часть | Ассистент и фактический запрос | Изменённый файл и что принято | Результат проверки |
 |---|---|---|---|
@@ -90,7 +90,7 @@ homework-6/
 
 ### Скриншоты
 
-- React: `docs/screenshots/react.png` — ещё не приложен.
+- [React: ChatGPT, фактический запрос и фрагмент ответа](docs/screenshots/react.png).
 - NestJS: `docs/screenshots/nest.png` — ещё не приложен.
 - [Приложение после обновления: форма, список и ответ GET в Network](docs/screenshots/app.png).
 
