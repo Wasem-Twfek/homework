@@ -30,14 +30,18 @@ assert(createdResponse.status === 201, 'Valid POST should return HTTP 201.')
 const created = await createdResponse.json()
 assert(created.title === 'Smoke test note' && created.id && created.createdAt, 'POST should return the created item.')
 
-const invalidResponse = await fetch(base, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ title: '   ', subject: 'Computer Science', content: 'Should be rejected.' }),
-})
-assert(invalidResponse.status === 400, 'Whitespace-only title should return HTTP 400.')
+for (const title of ['', '   ']) {
+  const invalidResponse = await fetch(base, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, subject: 'Computer Science', content: 'Should be rejected.' }),
+  })
+  assert(invalidResponse.status === 400, 'Blank or whitespace-only title should return HTTP 400.')
+  const unchanged = await (await fetch(base)).json()
+  assert(unchanged.length === 1 && unchanged[0].id === created.id, 'Invalid POST must not modify the collection.')
+}
 
 const finalResponse = await fetch(base)
 const finalItems = await finalResponse.json()
 assert(finalItems.length === 1 && finalItems[0].id === created.id, 'Invalid POST must not modify the collection.')
-console.log('PASS: GET empty, valid POST (201), invalid whitespace POST (400), GET unchanged after invalid POST.')
+console.log('PASS: GET empty, valid POST (201), invalid empty and whitespace POST (400), GET unchanged after invalid POST.')
